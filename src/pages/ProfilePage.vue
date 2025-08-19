@@ -21,7 +21,7 @@
           {{ store.currentUser?.username || 'Usuario' }}
         </h4>
         <p class="text-body1 text-grey-6 q-ma-none">
-          Estudiante Estrella ⭐
+          Estudiante Estrella ⭐ • Nivel {{ userLevel }}
         </p>
       </div>
 
@@ -156,7 +156,7 @@
       </div>
 
       <!-- Learning Streak -->
-      <div class="streak-section">
+      <div class="streak-section q-mb-xl">
         <q-card class="streak-card">
           <q-card-section class="q-pa-lg">
             <div class="row items-center">
@@ -183,6 +183,75 @@
           </q-card-section>
         </q-card>
       </div>
+
+      <!-- Statistics Summary -->
+      <div class="statistics-section q-mb-xl">
+        <h5 class="text-h6 text-weight-bold text-grey-8 q-mb-md">
+          Estadísticas Detalladas
+        </h5>
+        
+        <q-card class="statistics-card">
+          <q-card-section class="q-pa-lg">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <q-icon name="quiz" size="32px" color="blue" class="q-mb-sm" />
+                <div class="text-h5 text-weight-bold text-blue">
+                  {{ userStatistics.totalQuizzes }}
+                </div>
+                <div class="text-body2 text-grey-6">
+                  Ejercicios Realizados
+                </div>
+              </div>
+              
+              <div class="stat-item">
+                <q-icon name="target" size="32px" color="green" class="q-mb-sm" />
+                <div class="text-h5 text-weight-bold text-green">
+                  {{ userStatistics.accuracy }}%
+                </div>
+                <div class="text-body2 text-grey-6">
+                  Precisión
+                </div>
+              </div>
+              
+              <div class="stat-item">
+                <q-icon name="schedule" size="32px" color="purple" class="q-mb-sm" />
+                <div class="text-h5 text-weight-bold text-purple">
+                  {{ Math.round(userStatistics.timeSpent / 60) || 0 }}
+                </div>
+                <div class="text-body2 text-grey-6">
+                  Minutos de Estudio
+                </div>
+              </div>
+              
+              <div class="stat-item">
+                <q-icon name="trending_up" size="32px" color="orange" class="q-mb-sm" />
+                <div class="text-h5 text-weight-bold text-orange">
+                  {{ progressPercentage }}%
+                </div>
+                <div class="text-body2 text-grey-6">
+                  Progreso General
+                </div>
+              </div>
+            </div>
+          </q-card-section>
+          <q-card-section class="q-pa-lg">
+            <q-btn
+              label="🎯 ¡Ayúdanos con una encuesta súper rápida!"
+              color="orange"
+              size="lg"
+              unelevated
+              class="action-button q-mt-md survey-button"
+              no-caps
+              icon="star"
+              @click="goToSurvey"
+            >
+              <q-tooltip class="bg-orange text-white">
+                ¡Solo 2 minutos! 🚀
+              </q-tooltip>
+            </q-btn>
+          </q-card-section>
+        </q-card>
+      </div>
     </div>
   </q-page>
 </template>
@@ -204,6 +273,14 @@ const overallProgress = computed(() => {
 
 const learningStreak = computed(() => {
   return store.completedLessons.length > 0 ? store.completedLessons.length : 1
+})
+
+const userStatistics = computed(() => {
+  return store.getStatisticsForParents()
+})
+
+const progressPercentage = computed(() => {
+  return Math.round(overallProgress.value * 100)
 })
 
 function handleLogout() {
@@ -255,6 +332,10 @@ const achievements = computed(() => [
     unlocked: store.completedLessons.length === store.lessons.length
   }
 ])
+
+function goToSurvey() {
+  window.open('https://forms.gle/eCs5VKBe7XZDjHkVA', '_blank')
+}
 </script>
 
 <style scoped>
@@ -344,6 +425,31 @@ const achievements = computed(() => [
   border-radius: 16px;
   background: linear-gradient(135deg, #fff3e0 0%, #ffffff 100%);
   border: 2px solid #ff9800;
+}
+
+.statistics-card {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f3e5f5 0%, #ffffff 100%);
+  border: 2px solid #9c27b0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
 }
 
 @media (max-width: 600px) {

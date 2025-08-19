@@ -38,7 +38,7 @@
         <q-tab 
           name="home" 
           icon="home" 
-          label="Aprender"
+          label="Retos"
           @click="$router.push('/')"
         />
         <q-tab 
@@ -46,6 +46,12 @@
           icon="person" 
           label="Perfil"
           @click="$router.push('/profile')"
+        />
+        <q-tab 
+          name="parents" 
+          icon="family_restroom" 
+          label="Padres"
+          @click="$router.push('/parent-notifications')"
         />
         <q-tab 
           name="settings" 
@@ -72,6 +78,8 @@ watch(() => router.currentRoute.value.path, (newPath) => {
     activeTab.value = 'home'
   } else if (newPath === '/profile') {
     activeTab.value = 'profile'
+  } else if (newPath === '/parent-notifications') {
+    activeTab.value = 'parents'
   }
 }, { immediate: true })
 </script>

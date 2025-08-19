@@ -39,6 +39,11 @@ const routes = [
         path: '/profile', 
         component: () => import('pages/ProfilePage.vue'),
         meta: { requiresAuth: true }
+      },
+      { 
+        path: '/parent-notifications', 
+        component: () => import('pages/ParentNotifications.vue'),
+        meta: { requiresAuth: true }
       }
     ]
   },

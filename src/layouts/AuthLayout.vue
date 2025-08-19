@@ -10,7 +10,7 @@
                 DuoKids
               </h1>
               <p class="text-subtitle1 text-grey-7">
-                ¡Aprende jugando!
+                ¡Nuevos Retos!
               </p>
             </div>
           </div>
@@ -38,7 +38,7 @@
 
 .auth-container {
   width: 100%;
-  max-width: 400px;
+  /* max-width: 400px; */
   padding: 2rem;
 }
 
@@ -49,7 +49,7 @@
 @media (max-width: 600px) {
   .auth-container {
     padding: 1rem;
-    max-width: 350px;
+    /*max-width: 350px;*/
   }
   
   .logo-section h1 {

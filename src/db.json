@@ -1,11 +1,14 @@
 {
   "subject": "Razonamiento Verbal",
+  "ageGroup": "6-8 años",
   "lessons": [
     {
       "id": "synonyms-1",
       "title": "Sinónimos Fáciles",
       "icon": "emoji_emotions",
       "description": "Encuentra la palabra que significa lo mismo.",
+      "difficulty": "beginner",
+      "estimatedTime": "5 min",
       "quizzes": [
         {
           "id": "q1",
@@ -18,7 +21,8 @@
             { "text": "Enojado", "isCorrect": false },
             { "text": "Cansado", "isCorrect": false }
           ],
-          "feedback": "¡Correcto! 'Contento' y 'Feliz' significan casi lo mismo."
+          "feedback": "¡Correcto! 'Contento' y 'Feliz' significan casi lo mismo.",
+          "points": 10
         },
         {
           "id": "q2",
@@ -30,7 +34,8 @@
             { "text": "Enorme", "isCorrect": true },
             { "text": "Bonito", "isCorrect": false }
           ],
-          "feedback": "¡Así es! 'Enorme' es una forma de decir 'grande'."
+          "feedback": "¡Así es! 'Enorme' es una forma de decir 'grande'.",
+          "points": 10
         },
         {
           "id": "q3",
@@ -42,7 +47,8 @@
             { "text": "Malo", "isCorrect": false },
             { "text": "Sucio", "isCorrect": false }
           ],
-          "feedback": "¡Excelente! 'Hermoso' significa lo mismo que 'bonito'."
+          "feedback": "¡Excelente! 'Hermoso' significa lo mismo que 'bonito'.",
+          "points": 10
         }
       ]
     },
@@ -51,6 +57,8 @@
       "title": "Antónimos Divertidos",
       "icon": "sentiment_very_dissatisfied",
       "description": "Encuentra la palabra que significa lo opuesto.",
+      "difficulty": "beginner",
+      "estimatedTime": "4 min",
       "quizzes": [
         {
           "id": "q1",
@@ -62,7 +70,8 @@
             { "text": "Seco", "isCorrect": false },
             { "text": "Húmedo", "isCorrect": false }
           ],
-          "feedback": "¡Perfecto! 'Frío' es lo opuesto de 'caliente'."
+          "feedback": "¡Perfecto! 'Frío' es lo opuesto de 'caliente'.",
+          "points": 10
         },
         {
           "id": "q2",
@@ -74,7 +83,21 @@
             { "text": "Bajo", "isCorrect": true },
             { "text": "Rápido", "isCorrect": false }
           ],
-          "feedback": "¡Muy bien! 'Bajo' es lo contrario de 'alto'."
+          "feedback": "¡Muy bien! 'Bajo' es lo contrario de 'alto'.",
+          "points": 10
+        },
+        {
+          "id": "q3",
+          "type": "multiple-choice",
+          "questionText": "¿Cuál palabra es lo opuesto de 'rápido'?",
+          "options": [
+            { "text": "Veloz", "isCorrect": false },
+            { "text": "Lento", "isCorrect": true },
+            { "text": "Grande", "isCorrect": false },
+            { "text": "Pequeño", "isCorrect": false }
+          ],
+          "feedback": "¡Correcto! 'Lento' es lo contrario de 'rápido'.",
+          "points": 10
         }
       ]
     },
@@ -83,6 +106,8 @@
       "title": "Analogías Simples",
       "icon": "lightbulb",
       "description": "Completa la relación entre las palabras.",
+      "difficulty": "intermediate",
+      "estimatedTime": "6 min",
       "quizzes": [
         {
           "id": "q1",
@@ -94,7 +119,8 @@
             { "text": "Dormir", "isCorrect": false },
             { "text": "Saltar", "isCorrect": false }
           ],
-          "feedback": "¡Genial! Los gatos maullan como los perros ladran."
+          "feedback": "¡Genial! Los gatos maullan como los perros ladran.",
+          "points": 15
         },
         {
           "id": "q2",
@@ -106,7 +132,57 @@
             { "text": "Nube", "isCorrect": false },
             { "text": "Viento", "isCorrect": false }
           ],
-          "feedback": "¡Correcto! La luna ilumina la noche como el sol ilumina el día."
+          "feedback": "¡Correcto! La luna ilumina la noche como el sol ilumina el día.",
+          "points": 15
+        },
+        {
+          "id": "q3",
+          "type": "multiple-choice",
+          "questionText": "Pez es a nadar como pájaro es a...",
+          "options": [
+            { "text": "Caminar", "isCorrect": false },
+            { "text": "Volar", "isCorrect": true },
+            { "text": "Correr", "isCorrect": false },
+            { "text": "Saltar", "isCorrect": false }
+          ],
+          "feedback": "¡Perfecto! Los pájaros vuelan como los peces nadan.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "comprehension-1",
+      "title": "Comprensión Lectora",
+      "icon": "auto_stories",
+      "description": "Lee y comprende textos sencillos.",
+      "difficulty": "intermediate",
+      "estimatedTime": "8 min",
+      "quizzes": [
+        {
+          "id": "q1",
+          "type": "multiple-choice",
+          "questionText": "María tiene un gato amarillo. El gato se llama Sol. A Sol le gusta dormir en el sofá. ¿De qué color es el gato de María?",
+          "options": [
+            { "text": "Negro", "isCorrect": false },
+            { "text": "Amarillo", "isCorrect": true },
+            { "text": "Blanco", "isCorrect": false },
+            { "text": "Marrón", "isCorrect": false }
+          ],
+          "feedback": "¡Muy bien! El texto dice que el gato es amarillo.",
+          "points": 20
+        },
+        {
+          "id": "q2",
+          "type": "multiple-choice",
+          "questionText": "Según el texto anterior, ¿dónde le gusta dormir a Sol?",
+          "options": [
+            { "text": "En la cama", "isCorrect": false },
+            { "text": "En el sofá", "isCorrect": true },
+            { "text": "En el piso", "isCorrect": false },
+            { "text": "En la cocina", "isCorrect": false }
+          ],
+          "feedback": "¡Correcto! Sol duerme en el sofá.",
+          "points": 20
         }
       ]
     }

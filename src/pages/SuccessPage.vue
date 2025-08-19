@@ -13,21 +13,28 @@
 
       <!-- Success Content -->
       <div class="success-content text-center">
-        <!-- Success Icon -->
-        <div class="success-icon q-mb-lg">
-          <q-avatar size="120px" class="bg-green-5">
-            <q-icon name="emoji_events" size="60px" color="white" />
-          </q-avatar>
-        </div>
+        <!-- Congratulations Background Image -->
+        <div class="congratulations-section">
+          <div class="congratulations-background">
+            <div class="congratulations-overlay">
+              <!-- Success Icon -->
+              <div class="success-icon q-mb-lg">
+                <q-avatar size="120px" class="bg-white">
+                  <q-icon name="emoji_events" size="60px" color="primary" />
+                </q-avatar>
+              </div>
 
-        <!-- Success Message -->
-        <h3 class="text-h3 text-weight-bold text-grey-8 q-mb-md">
-          ¡Lección Completada!
-        </h3>
-        
-        <p class="text-h6 text-grey-6 q-mb-xl">
-          ¡Excelente trabajo, Leo! 🎉
-        </p>
+              <!-- Success Message -->
+              <h3 class="text-h3 text-weight-bold text-white q-mb-md congratulations-title">
+                ¡Lección Completada!
+              </h3>
+              
+              <p class="text-h6 text-white q-mb-lg congratulations-subtitle">
+                ¡Excelente trabajo, {{ store.currentUser?.username || 'Leo' }}! 🎉
+              </p>
+            </div>
+          </div>
+        </div>
 
         <!-- Stats -->
         <div class="stats-section q-mb-xl">
@@ -75,12 +82,13 @@
         <!-- Action Buttons -->
         <div class="action-buttons">
           <q-btn
-            label="Volver al Inicio"
-            color="primary"
+            label="Nos vemos mañana"
+            color="tertiary"
             size="lg"
-            class="action-button q-mb-md"
+            class="action-button q-mb-md text-black"
             no-caps
             @click="goHome"
+            disable
           />
           
           <br>
@@ -93,7 +101,23 @@
             class="action-button"
             no-caps
             @click="goToProfile"
+            disable
           />
+          <br>
+            <q-btn
+            label="🎯 ¡Ayúdanos con una encuesta súper rápida!"
+            color="orange"
+            size="lg"
+            unelevated
+            class="action-button q-mt-md survey-button"
+            no-caps
+            icon="star"
+            @click="goToSurvey"
+            >
+            <q-tooltip class="bg-orange text-white">
+              ¡Solo 2 minutos! 🚀
+            </q-tooltip>
+          </q-btn>
         </div>
       </div>
     </div>
@@ -114,7 +138,17 @@ const motivationalMessages = [
   "Tu cerebro está creciendo con cada respuesta correcta",
   "¡Eres increíble aprendiendo nuevas palabras!",
   "Cada lección te hace más inteligente",
-  "¡Tu dedicación es admirable!"
+  "¡Tu dedicación es admirable!",
+  "¡Falta poco para el abrazo de papá!",
+  "Tu papá está feliz por tus logros 🎉",
+  "¡Ya casi nos vamos de paseo, sigue así!",
+  "¡Esfuérzate, así recibirás la felicitación de papá!",
+  "¡Una carita feliz para ti por tu esfuerzo! 😊",
+  "¡Cada paso te acerca a nuevas aventuras!",
+  "¡Sigue aprendiendo, el mundo te espera!",
+  "¡Tu esfuerzo vale oro, no te detengas!",
+  "¡Papá y mamá están orgullosos de ti!",
+  "¡Un pasito más y lo logras!",
 ]
 
 onMounted(() => {
@@ -156,14 +190,61 @@ function goHome() {
 function goToProfile() {
   router.push('/profile')
 }
+
+function goToSurvey() {
+  window.open('https://forms.gle/eCs5VKBe7XZDjHkVA', '_blank')
+}
 </script>
 
 <style scoped>
 .success-page {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
   min-height: 100vh;
   position: relative;
   overflow: hidden;
+}
+
+.congratulations-section {
+  margin-bottom: 2rem;
+}
+
+.congratulations-background {
+  background-image: url('/logro.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 500px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.congratulations-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 2rem;
+  text-align: center;
+  width: 100%;
+  background: rgba(255, 193, 7, 0.1);
+  backdrop-filter: blur(2px);
+}
+
+.congratulations-title {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-size: 2.5rem;
+  color: white !important;
+}
+
+.congratulations-subtitle {
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-size: 1.3rem;
+  color: white !important;
 }
 
 .page-container {
@@ -212,16 +293,22 @@ function goToProfile() {
 
 .success-icon {
   position: relative;
+  display: inline-block;
+}
+
+.success-icon .q-avatar {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: 4px solid rgba(255, 255, 255, 0.9);
 }
 
 .success-icon::after {
   content: '';
   position: absolute;
-  top: -8px;
-  left: -8px;
-  right: -8px;
-  bottom: -8px;
-  border: 4px solid rgba(76, 175, 80, 0.3);
+  top: -12px;
+  left: -12px;
+  right: -12px;
+  bottom: -12px;
+  border: 4px solid rgba(255, 255, 255, 0.6);
   border-radius: 50%;
   animation: pulse 2s infinite;
 }
@@ -274,19 +361,28 @@ function goToProfile() {
   transform: translateY(0) scale(0.98);
 }
 
-/* Text color override for visibility on gradient background */
-.text-h3, .text-h6 {
-  color: white !important;
-}
-
 @media (max-width: 600px) {
   .page-container {
     padding: 1rem;
     padding-bottom: 100px;
   }
   
-  .text-h3 {
+  .congratulations-background {
+    min-height: 320px;
+    border-radius: 20px;
+    margin: 0 -0.5rem;
+  }
+  
+  .congratulations-overlay {
+    padding: 2rem 1rem;
+  }
+  
+  .congratulations-title {
     font-size: 1.75rem;
+  }
+  
+  .congratulations-subtitle {
+    font-size: 1.1rem;
   }
   
   .stats-card .row {

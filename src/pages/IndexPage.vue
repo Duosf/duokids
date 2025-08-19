@@ -9,10 +9,10 @@
           </q-avatar>
         </div>
         <h4 class="text-h4 text-weight-bold text-grey-8 q-ma-none q-mb-sm">
-          ¡Hola, {{ store.currentUser?.username || 'Usuario' }}! 👋
+          ¡Hola, {{ store.currentUser?.child?.name || store.currentUser?.username || 'Usuario' }}! 👋
         </h4>
         <p class="text-body1 text-grey-6 q-ma-none">
-          ¿Listo para aprender {{ store.subject }}?
+          ¿Listo Para el Reto de {{ store.subject }}?
         </p>
       </div>
 
@@ -53,6 +53,28 @@
           </q-card-section>
         </q-card>
       </div>
+
+      <!-- Survey Section -->
+      <div class="survey-section q-mt-xl">
+        <q-card class="survey-card">
+          <q-card-section class="q-pa-lg text-center">
+            <q-btn
+              label="🎯 ¡Ayúdanos con una encuesta súper rápida!"
+              color="orange"
+              size="lg"
+              unelevated
+              class="action-button q-mt-md survey-button"
+              no-caps
+              icon="star"
+              @click="goToSurvey"
+            >
+              <q-tooltip class="bg-orange text-white">
+                ¡Solo 2 minutos! 🚀
+              </q-tooltip>
+            </q-btn>
+          </q-card-section>
+        </q-card>
+      </div>
     </div>
   </q-page>
 </template>
@@ -67,6 +89,10 @@ const router = useRouter()
 function startLesson(lessonId) {
   store.startLesson(lessonId)
   router.push(`/quiz/${lessonId}`)
+}
+
+function goToSurvey() {
+  window.open('https://forms.gle/eCs5VKBe7XZDjHkVA', '_blank')
 }
 </script>
 
