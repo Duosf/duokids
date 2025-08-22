@@ -26,7 +26,7 @@
           <q-card-section class="q-pa-lg">
             <div class="row items-start">
               <div class="col-auto q-mr-md">
-                <q-avatar size="50px" class="bg-green-2">
+                <q-avatar size="50px" class="bg-blue-2">
                   <q-img
                     src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face"
                     class="rounded-borders"
@@ -38,7 +38,7 @@
                   <h6 class="text-subtitle1 text-weight-bold q-ma-none text-grey-8">
                     El progreso de tu hijo es excelente
                   </h6>
-                  <p class="text-caption text-green-7 q-ma-none q-mt-xs">
+                  <p class="text-caption text-blue-7 q-ma-none q-mt-xs">
                     Matemáticas
                   </p>
                 </div>
@@ -144,7 +144,7 @@
               </div>
               
               <div class="stat-item">
-                <div class="stat-number text-h4 text-weight-bold text-green">
+                <div class="stat-number text-h4 text-weight-bold text-primary">
                   {{ statistics.lessonsCompleted }}
                 </div>
                 <div class="stat-label text-body2 text-grey-6">
@@ -190,7 +190,7 @@
               >
                 <q-item-section avatar>
                   <q-avatar
-                    :color="activity.isCorrect ? 'green' : 'red'"
+                    :color="activity.isCorrect ? 'primary' : 'red'"
                     text-color="white"
                     :icon="activity.isCorrect ? 'check' : 'close'"
                     size="32px"
@@ -208,7 +208,7 @@
                 
                 <q-item-section side>
                   <q-chip
-                    :color="activity.isCorrect ? 'green' : 'red'"
+                    :color="activity.isCorrect ? 'primary' : 'red'"
                     text-color="white"
                     size="sm"
                   >
@@ -375,7 +375,7 @@ function goToSurvey() {
 }
 
 .excellent-progress {
-  border-left: 4px solid #4caf50;
+  border-left: 4px solid #1976d2;
 }
 
 .support-needed {

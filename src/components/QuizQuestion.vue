@@ -84,13 +84,13 @@ function getOptionClass(option) {
   // Show feedback after selection
   if (props.selectedAnswer === option) {
     return option.isCorrect 
-      ? `${baseClass} bg-green text-white option-correct`
+      ? `${baseClass} bg-primary text-white option-correct`
       : `${baseClass} bg-red text-white option-incorrect`
   }
   
   // Highlight correct answer if user selected wrong
   if (option.isCorrect && !props.selectedAnswer.isCorrect) {
-    return `${baseClass} bg-green text-white option-correct`
+    return `${baseClass} bg-primary text-white option-correct`
   }
   
   // Dim other options
@@ -130,8 +130,8 @@ function getOptionClass(option) {
 }
 
 .option-correct {
-  border-color: #4caf50 !important;
-  box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3) !important;
+  border-color: var(--q-primary) !important;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.3) !important;
 }
 
 .option-incorrect {

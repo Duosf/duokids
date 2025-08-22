@@ -54,8 +54,8 @@
                 <q-separator vertical />
                 
                 <div class="stat-item text-center">
-                  <q-icon name="trending_up" size="40px" color="green" class="q-mb-sm" />
-                  <div class="text-h4 text-weight-bold text-green">
+                  <q-icon name="trending_up" size="40px" color="primary" class="q-mb-sm" />
+                  <div class="text-h4 text-weight-bold text-primary">
                     {{ store.completedLessons.length }}
                   </div>
                   <div class="text-body2 text-grey-6">

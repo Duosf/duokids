@@ -9,7 +9,7 @@
       <div class="lesson-icon-container q-mb-md">
         <q-avatar 
           size="80px" 
-          :class="isCompleted ? 'bg-green-2' : 'bg-primary'"
+          :class="isCompleted ? 'bg-blue-2' : 'bg-primary'"
           text-color="white"
         >
           <q-icon :name="lesson.icon" size="40px" />
@@ -21,7 +21,7 @@
           name="check_circle"
           class="completion-badge"
           size="24px"
-          color="green"
+          color="primary"
         />
       </div>
       
@@ -45,7 +45,7 @@
     <q-linear-progress 
       v-if="isCompleted"
       :value="1" 
-      color="green" 
+      color="primary" 
       size="4px"
     />
   </q-card>
@@ -88,8 +88,8 @@ const isCompleted = computed(() => {
 }
 
 .lesson-completed {
-  background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
-  border-color: #4caf50;
+  background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 100%);
+  border-color: var(--q-primary);
 }
 
 .lesson-icon-container {
