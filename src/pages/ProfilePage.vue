@@ -78,8 +78,8 @@
           <div class="col-12 col-sm-6">
             <q-card class="stat-card lessons-card">
               <q-card-section class="text-center q-pa-lg">
-                <q-icon name="school" size="40px" color="green" class="q-mb-sm" />
-                <div class="text-h4 text-weight-bold text-green">
+                <q-icon name="school" size="40px" color="primary" class="q-mb-sm" />
+                <div class="text-h4 text-weight-bold text-primary">
                   {{ store.completedLessons.length }}
                 </div>
                 <div class="text-body2 text-grey-6">
@@ -204,8 +204,8 @@
               </div>
               
               <div class="stat-item">
-                <q-icon name="target" size="32px" color="green" class="q-mb-sm" />
-                <div class="text-h5 text-weight-bold text-green">
+                <q-icon name="target" size="32px" color="primary" class="q-mb-sm" />
+                <div class="text-h5 text-weight-bold text-primary">
                   {{ userStatistics.accuracy }}%
                 </div>
                 <div class="text-body2 text-grey-6">
@@ -293,7 +293,7 @@ const achievements = computed(() => [
     id: 'first-lesson',
     title: 'Primera Lección',
     icon: 'school',
-    color: 'green',
+    color: 'primary',
     unlocked: store.completedLessons.length >= 1
   },
   {
@@ -386,8 +386,8 @@ function goToSurvey() {
 }
 
 .lessons-card {
-  background: linear-gradient(135deg, #e8f5e8 0%, #ffffff 100%);
-  border: 2px solid #4caf50;
+  background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+  border: 2px solid #1976d2;
 }
 
 .progress-card {
@@ -406,8 +406,8 @@ function goToSurvey() {
 }
 
 .achievement-unlocked {
-  background: linear-gradient(135deg, #f0f8f0 0%, #ffffff 100%);
-  border-color: #4caf50;
+  background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);
+  border-color: #1976d2;
   transform: scale(1.02);
 }
 
@@ -418,7 +418,7 @@ function goToSurvey() {
 
 .achievement-unlocked:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 6px 16px rgba(76, 175, 80, 0.2);
+  box-shadow: 0 6px 16px rgba(25, 118, 210, 0.2);
 }
 
 .streak-card {

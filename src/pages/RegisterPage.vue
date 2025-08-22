@@ -257,13 +257,13 @@
                     
                     <div v-if="quizAnswers[0] !== undefined" class="feedback-container q-mt-lg">
                       <q-banner 
-                        :class="isCorrectAnswer() ? 'bg-green-1 text-green-8' : 'bg-orange-1 text-orange-8'"
+                        :class="isCorrectAnswer() ? 'bg-blue-1 text-blue-8' : 'bg-orange-1 text-orange-8'"
                         rounded
                       >
                         <template v-slot:avatar>
                           <q-icon 
                             :name="isCorrectAnswer() ? 'check_circle' : 'lightbulb'"
-                            :color="isCorrectAnswer() ? 'green' : 'orange'"
+                            :color="isCorrectAnswer() ? 'primary' : 'orange'"
                           />
                         </template>
                         {{ quizQuestions[0].feedback  + " " + childData.name}}
@@ -302,13 +302,13 @@
               <div class="text-h6 text-primary text-center q-mb-lg">¡Excelente! Basado en las respuestas de {{ childData.name }}, aquí tienes recomendaciones personalizadas</div>
               
               <div class="recommendations-container">
-                <div class="recommendation-card q-mb-md" style="border-left: 4px solid #4CAF50;">
+                <div class="recommendation-card q-mb-md" style="border-left: 4px solid #1976d2;">
                   <div class="recommendation-row">
                     <q-avatar size="40px" class="recommendation-avatar">
                       <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
                     </q-avatar>
                     <div class="recommendation-text">
-                      <div class="text-weight-bold text-green">El progreso de tu hijo es excelente</div>
+                      <div class="text-weight-bold text-primary">El progreso de tu hijo es excelente</div>
                       <div class="text-caption text-grey-6">Matemáticas</div>
                       <div class="text-body2 q-mt-sm">
                         Tu hijo ha mostrado un progreso excepcional en matemáticas, superando las 
@@ -547,7 +547,7 @@ function getAnswerColor(answerIndex) {
   }
   
   if (answerIndex === selectedAnswer) {
-    return answerIndex === correctAnswer ? 'green' : 'orange'
+    return answerIndex === correctAnswer ? 'primary' : 'orange'
   }
   
   return 'grey-3'

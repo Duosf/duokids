@@ -50,7 +50,7 @@
               <q-btn
                 :label="store.isLastQuestion() ? 'Completar Lección' : 'Continuar'"
                 color="white"
-                :text-color="store.isAnswerCorrect ? 'green' : 'red'"
+                :text-color="store.isAnswerCorrect ? 'primary' : 'red'"
                 size="lg"
                 class="full-width continue-button"
                 no-caps
@@ -145,7 +145,7 @@ function handleContinue() {
 }
 
 .feedback-correct {
-  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
   color: white;
 }
 
